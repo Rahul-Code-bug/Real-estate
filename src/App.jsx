@@ -1,5 +1,6 @@
 
 import Navbar from "./components/Navbar";
+import Hero from "./sections/Hero";
 
 function App() {
   return (
@@ -7,7 +8,7 @@ function App() {
       <Navbar />
 
       <main className="home-page">
-        {/* 3D Cinematic Hero Section will be added here */}
+        <Hero />
       </main>
     </>
   );

@@ -1,0 +1,376 @@
+
+/* =========================================
+   PRIME ESTATES - CINEMATIC HERO SECTION
+   Luxury Navy / Beige / Gold Theme
+========================================= */
+
+/* Main Hero */
+
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 650px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #17252B;
+}
+
+/* =========================================
+   HERO BACKGROUND IMAGE
+========================================= */
+
+.hero-3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Mouse movement wrapper */
+
+.hero-photo-motion {
+  position: absolute;
+  inset: -7%;
+  width: 114%;
+  height: 114%;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Original property image */
+
+.hero-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center 48%;
+
+  transform: scale(1.08);
+  transform-origin: center center;
+
+  will-change: transform;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* =========================================
+   DARK CINEMATIC OVERLAY
+========================================= */
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(23, 37, 43, 0.88) 0%,
+      rgba(23, 37, 43, 0.55) 45%,
+      rgba(23, 37, 43, 0.08) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(23, 37, 43, 0.55) 0%,
+      transparent 35%
+    );
+}
+
+/* =========================================
+   HERO CONTENT
+========================================= */
+
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 9%;
+
+  width: 80%;
+  max-width: 850px;
+
+  color: #FAF9F6;
+
+  z-index: 2;
+
+  transform: translateY(-50%);
+  will-change: transform, opacity;
+}
+
+/* Small Label */
+
+.hero-label {
+  color: #B69A70;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  letter-spacing: 5px;
+  margin-bottom: 28px;
+}
+
+/* Main Heading */
+
+.hero-content h1 {
+  font-family: Georgia, serif;
+
+  font-size: clamp(65px, 9vw, 125px);
+  font-weight: 400;
+
+  line-height: 0.98;
+  letter-spacing: -5px;
+
+  margin: 0;
+}
+
+.hero-content h1 span {
+  color: #B69A70;
+  font-style: italic;
+}
+
+/* Subtitle */
+
+.hero-subtitle {
+  max-width: 440px;
+
+  margin-top: 30px;
+
+  color: #E8E1D5;
+
+  font-size: 16px;
+  line-height: 1.8;
+  letter-spacing: 0.3px;
+}
+
+/* =========================================
+   EXPLORE BUTTON
+========================================= */
+
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+
+  margin-top: 35px;
+  padding: 17px 22px;
+
+  color: #17252B;
+  background: #B69A70;
+
+  text-decoration: none;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+
+  transition:
+    background 0.3s ease,
+    gap 0.3s ease;
+}
+
+.hero-button:hover {
+  background: #E8E1D5;
+  gap: 48px;
+}
+
+.hero-button span {
+  font-size: 18px;
+}
+
+/* =========================================
+   BOTTOM INFORMATION
+========================================= */
+
+.hero-bottom {
+  position: absolute;
+
+  bottom: 30px;
+  left: 9%;
+  right: 9%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  color: #E8E1D5;
+
+  font-size: 9px;
+  letter-spacing: 2px;
+
+  z-index: 2;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+
+  .hero-content {
+    left: 7%;
+    width: 86%;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(65px, 10vw, 105px);
+  }
+
+  .hero-bottom {
+    left: 7%;
+    right: 7%;
+  }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .hero-section {
+    height: 100svh;
+    min-height: 600px;
+  }
+
+  .hero-photo-motion {
+    inset: -4%;
+    width: 108%;
+    height: 108%;
+  }
+
+  .hero-photo {
+    object-position: 52% center;
+  }
+
+  .hero-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(23, 37, 43, 0.85),
+        rgba(23, 37, 43, 0.35)
+      ),
+      linear-gradient(
+        0deg,
+        rgba(23, 37, 43, 0.65),
+        transparent 45%
+      );
+  }
+
+  .hero-content {
+    left: 7%;
+    width: 86%;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(55px, 13vw, 85px);
+    letter-spacing: -2px;
+    line-height: 1;
+  }
+
+  .hero-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+  }
+
+  .hero-subtitle {
+    max-width: 330px;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 22px;
+  }
+
+  .hero-button {
+    margin-top: 28px;
+    padding: 15px 18px;
+    gap: 25px;
+    font-size: 10px;
+  }
+
+  .hero-bottom {
+    left: 7%;
+    right: 7%;
+    bottom: 22px;
+
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+  .hero-content h1 {
+    font-size: 49px;
+  }
+
+  .hero-label {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .hero-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-photo,
+  .hero-photo-motion,
+  .hero-content {
+    will-change: auto;
+  }
+
+  .hero-button {
+    transition: none;
+  }
+
+}
+.hero-3d-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-photo-motion {
+  position: absolute;
+  inset: -7%;
+  width: 114%;
+  height: 114%;
+  will-change: transform;
+}
+
+.hero-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  transform-origin: center;
+  will-change: transform;
+  user-select: none;
+}
