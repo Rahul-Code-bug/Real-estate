@@ -1,16 +1,19 @@
 
 import Navbar from "./components/Navbar";
-import Hero from "./sections/Hero";
+import Footer from "./components/Footer";
+import Home from "./pages/Home";
 
 function App() {
   return (
-    <>
+    <div className="flex min-h-screen flex-col">
       <Navbar />
 
-      <main className="home-page">
-        <Hero />
+      <main className="home-page flex-1">
+        <Home />
       </main>
-    </>
+
+      <Footer />
+    </div>
   );
 }
 

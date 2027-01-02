@@ -46,14 +46,9 @@ const Navbar = () => {
     };
   }, []);
 
-  // BODY SCROLL LOCK + ESCAPE KEY
+  // ESCAPE KEY
+  // Body scroll lock intentionally removed
   useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-
     const handleEscape = (event) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
@@ -63,10 +58,9 @@ const Navbar = () => {
     window.addEventListener("keydown", handleEscape);
 
     return () => {
-      document.body.style.overflow = "";
       window.removeEventListener("keydown", handleEscape);
     };
-  }, [menuOpen]);
+  }, []);
 
   // CLOSE SIDEBAR ON DESKTOP
   useEffect(() => {
@@ -120,9 +114,7 @@ const Navbar = () => {
 
   return (
     <>
-      {/* ==============================
-          MAIN NAVBAR
-      ============================== */}
+      {/* MAIN NAVBAR */}
 
       <header
         ref={navRef}
@@ -152,8 +144,8 @@ const Navbar = () => {
             max-[768px]:gap-3
           "
         >
-
           {/* LOGO */}
+
           <Link
             to="/"
             className="
@@ -171,6 +163,7 @@ const Navbar = () => {
           </Link>
 
           {/* DESKTOP NAVIGATION */}
+
           <div
             className="
               flex items-center justify-center
@@ -192,6 +185,7 @@ const Navbar = () => {
           </div>
 
           {/* CTA */}
+
           <Link
             to="/contact"
             className="
@@ -227,6 +221,7 @@ const Navbar = () => {
           </Link>
 
           {/* MOBILE MENU BUTTON */}
+
           <button
             type="button"
             onClick={toggleMenu}
@@ -252,48 +247,26 @@ const Navbar = () => {
           >
             {menuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
-
         </nav>
       </header>
 
-      {/* ==============================
-          MOBILE SIDEBAR
-          Header ke bahar render hoga
-      ============================== */}
+      {/* MOBILE SIDEBAR */}
 
       <div
         className={`
           fixed inset-0 z-[1001] md:hidden
-          ${
-            menuOpen
-              ? "visible pointer-events-auto"
-              : "invisible pointer-events-none"
-          }
+          pointer-events-none
+          ${menuOpen ? "visible" : "invisible"}
         `}
       >
-
-        {/* BACKDROP */}
-        <div
-          onClick={closeMenu}
-          className={`
-            absolute inset-0 bg-black/50
-            transition-opacity duration-500
-            ${
-              menuOpen
-                ? "opacity-100"
-                : "opacity-0"
-            }
-          `}
-        />
-
-        {/* SIDEBAR */}
         <aside
           id="mobile-navigation"
           aria-label="Mobile navigation"
           aria-hidden={!menuOpen}
           className={`
+            pointer-events-none
             absolute left-0 top-0 z-[1002]
-            flex h-dvh w-[40vw]
+            flex h-screen h-dvh w-[40vw]
             min-w-[145px] max-w-[260px]
             flex-col
             overflow-x-hidden overflow-y-auto
@@ -308,14 +281,14 @@ const Navbar = () => {
             ease-[cubic-bezier(0.22,1,0.36,1)]
             ${
               menuOpen
-                ? "translate-x-0"
+                ? "translate-x-0 !pointer-events-auto"
                 : "-translate-x-full"
             }
             max-[380px]:px-[10px]
           `}
         >
-
           {/* SIDEBAR LOGO */}
+
           <div
             className="
               mb-[30px] flex w-full items-center
@@ -340,6 +313,7 @@ const Navbar = () => {
           </div>
 
           {/* SIDEBAR LINKS */}
+
           <div className="flex flex-col">
             {links.map((link) => (
               <NavLink
@@ -367,6 +341,7 @@ const Navbar = () => {
           </div>
 
           {/* SIDEBAR CTA */}
+
           <Link
             to="/contact"
             onClick={closeMenu}
@@ -385,6 +360,7 @@ const Navbar = () => {
           </Link>
 
           {/* SIDEBAR FOOTER */}
+
           <div
             className="
               mt-auto flex flex-col gap-[7px]
@@ -396,7 +372,6 @@ const Navbar = () => {
             <span>PRIME ESTATES</span>
             <span>Luxury Living.</span>
           </div>
-
         </aside>
       </div>
     </>
